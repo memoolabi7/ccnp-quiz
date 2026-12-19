@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كويز مخبر الشبكات المتقدمة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="brand" id="homeBtn" type="button" aria-label="العودة للرئيسية">
+        <span class="brand-mark">?</span>
+        <span>
+          <strong>Network Lab Quiz</strong>
+          <small>مخبر الشبكات المتقدمة</small>
+        </span>
+      </button>
+      <nav class="nav">
+        <button class="nav-btn active" data-view="home" type="button">الرئيسية</button>
+        <button class="nav-btn" data-view="quiz" type="button">بدء كويز</button>
+        <button class="nav-btn" data-view="bank" type="button">بنك الأسئلة</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="homeView" class="view active">
+        <div class="hero">
+          <div>
+            <p class="eyebrow">امتحان السنة الخامسة • حواسيب</p>
+            <h1>اختبر معلوماتك في<br><span>مخبر الشبكات المتقدمة</span></h1>
+            <p class="hero-copy">نماذج امتحانية للمخبر، بتجربة تفاعلية تشبه QuizBot مع شرح فوري لكل إجابة.</p>
+            <div class="hero-actions">
+              <button class="primary" data-view="quiz" type="button">ابدأ الكويز الآن</button>
+              <button class="secondary" data-view="bank" type="button">تصفح الأسئلة والأجوبة</button>
+            </div>
+          </div>
+          <div class="hero-card">
+            <div class="pulse">?</div>
+            <div><strong id="questionCount">153</strong><span>سؤالاً متاحاً</span></div>
+            <div class="hero-stats"><b>2</b><span>جزءين</span><b>فوري</b><span>تصحيح وشرح</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="quizView" class="view">
+        <div id="quizSetup" class="setup-card">
+          <p class="eyebrow">إعداد الاختبار</p>
+          <h2>اختر نوع الكويز</h2>
+          <div class="field">
+            <label>عدد الأسئلة</label>
+            <div class="segmented" id="lengthOptions">
+              <button type="button" data-length="10">10</button>
+              <button type="button" data-length="20">20</button>
+              <button type="button" data-length="30">30</button>
+              <button type="button" class="active" data-length="all">الكل</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>المادة</label>
+            <select id="partSelect">
+              <option value="all">الجزءان معاً</option>
+              <option value="part1">الجزء الأول</option>
+              <option value="part2">الجزء الثاني</option>
+            </select>
+          </div>
+          <button id="startQuiz" class="primary wide" type="button">بدء الكويز</button>
+        </div>
+
+        <div id="quizGame" class="game" hidden>
+          <div class="game-head">
+            <button id="quitQuiz" class="text-btn" type="button">← إنهاء</button>
+            <div class="progress-wrap"><div id="progressBar"></div></div>
+            <span id="counter">1 / 10</span>
+          </div>
+          <article class="question-card">
+            <span id="questionPart" class="part-badge">الجزء الأول</span>
+            <h2 id="questionText"></h2>
+            <div id="answers" class="answers"></div>
+          </article>
+          <div id="feedback" class="feedback" hidden>
+            <div class="feedback-title" id="feedbackTitle"></div>
+            <p id="feedbackText"></p>
+            <details>
+              <summary>شرح مفصل</summary>
+              <p id="conceptText"></p>
+            </details>
+            <button id="nextQuestion" class="primary" type="button">السؤال التالي ←</button>
+          </div>
+        </div>
+
+        <div id="quizResult" class="result-card" hidden>
+          <div class="result-icon">★</div>
+          <p class="eyebrow">انتهى الكويز</p>
+          <h2>نتيجتك</h2>
+          <strong id="resultScore">0 / 0</strong>
+          <p id="resultMessage"></p>
+          <div class="hero-actions centered">
+            <button id="retryQuiz" class="primary" type="button">إعادة الكويز</button>
+            <button class="secondary" data-view="bank" type="button">مراجعة بنك الأسئلة</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="bankView" class="view">
+        <div class="bank-head">
+          <div><p class="eyebrow">مرجع الدراسة</p><h1>بنك الأسئلة</h1></div>
+          <div class="bank-tools">
+            <input id="searchQuestions" type="search" placeholder="ابحث في السؤال أو الإجابة..." aria-label="البحث">
+            <select id="bankPart"><option value="all">الجزءان</option><option value="part1">الجزء الأول</option><option value="part2">الجزء الثاني</option></select>
+          </div>
+        </div>
+        <div id="bankList" class="bank-list"></div>
+      </section>
+    </main>
+  </div>
+  <script src="data/questions.js"></script>
+  <script src="data/pdf_questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
